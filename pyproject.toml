@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "embedding-objectives"
+version = "0.1.0"
+description = "From-scratch dense, sparse, and hybrid embedding training objectives on SciFact (contrastive + metric learning), CPU-only."
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.1",
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+charts = ["matplotlib>=3.6"]
+dev = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+include = ["emb*"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
